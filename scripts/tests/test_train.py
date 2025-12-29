@@ -1,8 +1,10 @@
 import os
 import pandas as pd
 import joblib
-from train import train
 from types import SimpleNamespace
+
+# Import from the package (scripts)
+from scripts.train import train
 
 def test_train_smoke(tmp_path, monkeypatch):
     # Create tiny train and test CSVs
