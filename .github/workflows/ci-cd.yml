@@ -53,8 +53,8 @@ jobs:
 
       - name: Build MLflow Docker image
         run: |
-          docker build -f docker/mlflow/Dockerfile -t mlops-mlflow .
+          docker build -f docker/mlflow/Dockerfile -t mlops-mlflow docker/mlflow
 
       - name: Build Airflow Docker image
         run: |
-          docker build -f docker/airflow/Dockerfile -t mlops-airflow .
+          docker build -f docker/airflow/Dockerfile -t mlops-airflow docker/airflow
