@@ -2,8 +2,13 @@ from airflow import DAG
 from airflow.operators.python import PythonOperator
 from datetime import datetime
 import sys
+from pathlib import Path
 
-sys.path.append("/home/oumaima/MlOps/scripts")
+# Prefer adding the project root to PYTHONPATH rather than hard-coded home path.
+project_root = "/home/oumaima/MlOps/scripts"
+if Path(project_root).exists():
+    sys.path.append(project_root)
+
 from train import train
 
 default_args = {
@@ -27,8 +32,10 @@ with DAG(
             "train_path": "/home/oumaima/MlOps/data/dreaddit-train.csv",
             "test_path": "/home/oumaima/MlOps/data/dreaddit-test.csv",
             "model_path": "/home/oumaima/MlOps/models/text_classification_model.pkl",
+            # optionally pass mlflow_uri or experiment_name here if needed
+            # "mlflow_uri": "file:///home/oumaima/mlruns",
+            # "experiment_name": "my-experiment",
         },
     )
 
 train_model_task
-
